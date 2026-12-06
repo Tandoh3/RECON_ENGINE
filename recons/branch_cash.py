@@ -15,7 +15,8 @@ SPEC = ReconSpec(
         "Key = branch + till id + business date.",
         "Counted total = sum of denominations x quantity.",
         "Any difference is an overage or shortage and goes to the branch for explanation.",
-    ],
+    ])
+""",
     pseudo='''
 DENOMS = {"200": 200, "100": 100, "50": 50, "20": 20, "10": 10, "5": 5, "2": 2, "1": 1}
 
@@ -30,4 +31,4 @@ def load_t24_tills(files):
 
 SPEC.a.loader, SPEC.b.loader = load_t24_tills, load_counts
 SPEC.status = "live"
-''')
+''')"""

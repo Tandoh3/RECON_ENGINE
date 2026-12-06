@@ -14,7 +14,8 @@ SPEC = ReconSpec(
         "T24 credit to the merchant = gross batch amount - MDR (merchant discount); "
         "handled by the fee rule in reverse (configure MDR as a negative fee).",
         "Chargebacks and refunds are separate lines and must also be posted.",
-    ],
+    ])
+""",
     pseudo='''
 def load_acq(files):
     df = pl.concat([read_table(raw, name) for name, raw in files])
@@ -30,4 +31,4 @@ def load_t24_merchant(files):
 
 SPEC.a.loader, SPEC.b.loader = load_t24_merchant, load_acq
 SPEC.status = "live"
-''')
+''')"""

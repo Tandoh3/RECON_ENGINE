@@ -13,7 +13,8 @@ SPEC = ReconSpec(
         "One T24 statement extract is split into its debit and credit legs.",
         "Key = the reference that links a posting to its clearing entry (FT ref / narrative ref).",
         "Open items are aged by booking date; anything over the policy limit is escalated.",
-    ],
+    ])
+""",
     pseudo='''
 def split_legs(files):
     df = read_t24_statement(files).with_columns(CLEAR_KEY=to_text_key("NARRATIVE_REF"))
@@ -22,4 +23,4 @@ def split_legs(files):
 SPEC.a.loader = lambda files: (split_legs(files)[0], [])
 SPEC.b.loader = lambda files: (split_legs(files)[1], [])   # same upload, used for both sides
 SPEC.status = "live"
-''')
+''')"""

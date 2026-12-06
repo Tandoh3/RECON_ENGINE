@@ -15,7 +15,8 @@ SPEC = ReconSpec(
         "Only captured/settled gateway lines should be in T24; authorised-only lines are excluded.",
         "Refunds match against their own T24 debit, not the original sale.",
         "Exact amount, or amount + gateway fee.",
-    ],
+    ])
+""",
     pseudo='''
 def load_gateway(files):
     df = pl.concat([read_table(raw, name) for name, raw in files])
@@ -30,4 +31,4 @@ def load_t24_ecom(files):
 SPEC.a.loader, SPEC.b.loader = load_t24_ecom, load_gateway
 SPEC.ignore_sign = False          # refunds must stay negative on both sides
 SPEC.status = "live"
-''')
+''')"""

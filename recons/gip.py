@@ -14,7 +14,8 @@ SPEC = ReconSpec(
         "Session id (or tracking number) is the key on both sides.",
         "Inward and outward are reconciled separately; direction must agree.",
         "Only successful GIP lines should be posted; failed ones must have been reversed in T24.",
-    ],
+    ])
+""",
     pseudo='''
 def load_gip(files):
     df = pl.concat([read_table(raw, name) for name, raw in files])
@@ -28,4 +29,4 @@ def load_t24_gip(files):
 
 SPEC.a.loader, SPEC.b.loader = load_t24_gip, load_gip
 SPEC.status = "live"      # optional: run inward and outward as two specs
-''')
+''')"""

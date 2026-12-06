@@ -133,8 +133,8 @@ SPEC = ReconSpec(
     id="telecel_ova",
     title="Telecel Cash OVA", icon="📶", category="Mobile money (OVA)",
     summary="T24 mobile-money postings vs Telecel Cash wallet statements.",
-    status="live",
-    version=3,                              # increase after changing a loader
+    status="planned",
+    version=4,                              # increase after changing a loader
     fee_mode="required",                    # T24 must equal Telecel Amount + Charge
     a=Source(label="T24", description="T24 extract for the Telecel settlement account",
              file_types=["csv", "txt"], loader=load_t24_telecel, key="TRANSACTION_REF",

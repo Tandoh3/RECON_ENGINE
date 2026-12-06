@@ -14,7 +14,8 @@ SPEC = ReconSpec(
         "Same pattern as MTN OVA: reuse load_t24, write an AT loader.",
         "T24 reference number matched to the AT reference.",
         "Exact amount, or exact amount + fee. Status must be successful or completed.",
-    ],
+    ])
+""",
     pseudo='''
 from recons.mtn_ova import load_t24, t24_date
 
@@ -26,4 +27,4 @@ def load_at(files):
 SPEC.a.loader, SPEC.a.date = load_t24, t24_date
 SPEC.b.loader, SPEC.b.date = load_at, lambda df, p="": parse_datetime(df, f"{p}DATE")
 SPEC.status = "live"
-''')
+''')"""

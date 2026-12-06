@@ -15,7 +15,8 @@ SPEC = ReconSpec(
         "Signs matter: a ledger debit must match a statement credit, and the reverse.",
         "Unmatched items are aged (days outstanding) for follow-up.",
         "Opening and closing balances on both sides are checked before item matching.",
-    ],
+    ])
+""",
     pseudo='''
 def load_mt940(files):
     rows = []
@@ -34,4 +35,4 @@ def load_t24_nostro(files):
 
 SPEC.a.loader, SPEC.b.loader = load_t24_nostro, load_mt940
 SPEC.status = "live"
-''')
+''')"""

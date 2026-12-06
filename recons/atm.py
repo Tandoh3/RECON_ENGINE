@@ -16,7 +16,8 @@ SPEC = ReconSpec(
         "Reversals: a reversal and its original cancel out before matching.",
         "Exact amount. Off-us acquirer fees sit on their own GL and are excluded.",
         "Later: third side = electronic journal (EJ) / cash counts, to catch dispense errors.",
-    ],
+    ])
+""",
     pseudo='''
 def rrn_key(rrn, terminal, date):
     return pl.concat_str([pl.col(rrn).str.strip_chars(), pl.col(terminal), pl.col(date).dt.strftime("%Y%m%d")],
@@ -40,4 +41,4 @@ SPEC.a.loader, SPEC.b.loader = load_t24_atm, load_switch
 SPEC.a.date = lambda df, p="": pl.col(f"{p}BOOKING_DATE")
 SPEC.b.date = lambda df, p="": pl.col(f"{p}TXN_DATE")
 SPEC.status = "live"
-''')
+''')"""

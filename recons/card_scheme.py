@@ -13,7 +13,8 @@ SPEC = ReconSpec(
         "Match at settlement date + report section (issuer / acquirer / fees) level.",
         "Net settlement = gross - interchange - scheme fees; fees post to their own GL.",
         "Settlement currency may differ from GHS; compare in settlement currency.",
-    ],
+    ])
+""",
     pseudo='''
 def load_scheme(files):
     df = parse_settlement_report(files)       # fixed-width or CSV, depending on the scheme
@@ -26,4 +27,4 @@ def load_t24_scheme(files):
 
 SPEC.a.loader, SPEC.b.loader = load_t24_scheme, load_scheme
 SPEC.status = "live"
-''')
+''')"""
