@@ -82,10 +82,10 @@ def render_planned(spec: ReconSpec, home_page):
                                "MEANING": list(status_info(spec).values())}),
                  hide_index=True, width="stretch")
 
-    st.subheader("Implementation sketch")
-    st.code(spec.pseudo.strip(), language="python")
-    st.caption(f"To build it: fill in the loaders in `recons/{spec.id}.py`, "
-               "set status=\"live\", and the engine provides the rest of this page.")
+    #st.subheader("Implementation sketch")
+    #st.code(spec.pseudo.strip(), language="python")
+    #st.caption(f"To build it: fill in the loaders in `recons/{spec.id}.py`, "
+               #"set status=\"live\", and the engine provides the rest of this page.")
 
 
 # ===================================================================== live
